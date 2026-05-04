@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Clone</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .logo {
+            width: 272px;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 580px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            padding: 10px 20px;
+            box-sizing: border-box;
+        }
+        .search-box:hover, .search-box:focus-within {
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+            border-color: rgba(223,225,229,0);
+        }
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            padding: 0 10px;
+        }
+        .buttons-container {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+        }
+        .btn {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin: 11px 4px;
+            padding: 0 16px;
+            line-height: 27px;
+            height: 36px;
+            min-width: 54px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .btn:hover {
+            box-shadow: 0 1px 1px rgba(0,0,0,.1);
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" alt="Google Logo" class="logo">
+
+    <div class="search-box">
+        <span style="color: #9aa0a6;">🔍</span>
+        <input type="text" class="search-input" id="searchInput">
+        <span style="color: #9aa0a6;">🎙️</span>
+    </div>
+
+    <div class="buttons-container">
+        <button class="btn" id="btnSearch">Buscar con Google</button>
+        <button class="btn" id="btnLucky">Me siento con suerte</button>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const btnSearch = document.getElementById('btnSearch');
+        const btnLucky = document.getElementById('btnLucky');
+
+        function redirectToGoogle() {
+            const query = searchInput.value.trim();
+            if (query) {
+                window.location.href = `https://google.com/search?q=${encodeURIComponent(query)}`;
+            }
+        }
+
+        searchInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                redirectToGoogle();
+            }
+        });
+
+        btnSearch.addEventListener('click', redirectToGoogle);
+        btnLucky.addEventListener('click', redirectToGoogle);
+    </script>
+
+</body>
+</html>
